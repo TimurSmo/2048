@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2048</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <div class="layout">
+    <header class="header">
+      <div class="title-block">
+        <h1 class="game-title">2048</h1>
+        <p class="game-sub">Merge tiles to reach <strong>2048</strong></p>
+      </div>
+      <div class="score-cluster">
+        <div class="score-card" id="score-card">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="score-display">0</span>
+          <div class="score-delta hidden" id="score-delta"></div>
+        </div>
+        <div class="score-card">
+          <span class="score-label">BEST</span>
+          <span class="score-value" id="best-display">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <button class="btn-new" id="btn-new">New Game</button>
+      <div class="key-hints">
+        <span>↑↓←→ or WASD</span>
+      </div>
+    </div>
+
+    <div class="canvas-shell" id="canvas-shell">
+      <canvas id="game-canvas"></canvas>
+
+      <div class="overlay hidden" id="overlay-win">
+        <div class="overlay-content">
+          <div class="overlay-emoji">✦</div>
+          <h2 class="overlay-title">You reached<br><span class="overlay-accent">2048!</span></h2>
+          <p class="overlay-body">Extraordinary. Keep going or start fresh.</p>
+          <div class="overlay-buttons">
+            <button class="btn-overlay btn-primary" id="btn-continue">Keep Going</button>
+            <button class="btn-overlay btn-secondary" id="btn-restart-win">New Game</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlay-over">
+        <div class="overlay-content">
+          <div class="overlay-emoji">◈</div>
+          <h2 class="overlay-title">Game Over</h2>
+          <p class="overlay-body" id="gameover-score-text">No moves remaining.</p>
+          <div class="overlay-buttons">
+            <button class="btn-overlay btn-primary" id="btn-restart-over">Try Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Swipe or use arrow keys · Merge to <strong>2048</strong></span>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
